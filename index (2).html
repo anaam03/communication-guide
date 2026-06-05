@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Communication Improvement Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --surface2: #F0EDE6;
+    --border: rgba(0,0,0,0.09);
+    --border-md: rgba(0,0,0,0.15);
+    --text: #1A1814;
+    --muted: #6B6760;
+    --hint: #A09D98;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+  }
+
+  .site-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--hint);
+    margin-bottom: 6px;
+  }
+
+  .site-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 400;
+    color: var(--text);
+    letter-spacing: -.01em;
+    line-height: 1.2;
+  }
+
+  .site-desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 6px;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  /* NAV AREAS */
+  .areas-wrap {
+    padding: 1.25rem 1.5rem .75rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .area-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 40px;
+    border: 1px solid var(--border-md);
+    background: transparent;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    transition: all .18s;
+    white-space: nowrap;
+  }
+
+  .area-btn:hover { background: var(--surface2); color: var(--text); border-color: rgba(0,0,0,0.2); }
+
+  .area-btn.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  .area-btn .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* AREA HEADER */
+  .area-header {
+    margin-bottom: 2rem;
+    animation: fadeUp .3s ease;
+  }
+
+  .area-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: -.01em;
+  }
+
+  .area-desc {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 620px;
+    line-height: 1.7;
+  }
+
+  .area-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: .02em;
+  }
+
+  /* TECHNIQUE GRID */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 2rem;
+    animation: fadeUp .35s ease;
+  }
+
+  .tcard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.2rem;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color .18s, box-shadow .18s, transform .15s;
+  }
+
+  .tcard:hover {
+    border-color: rgba(0,0,0,0.22);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    transform: translateY(-1px);
+  }
+
+  .tcard.sel {
+    border-color: var(--text);
+    border-width: 1.5px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  .tcard-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+
+  .tcard-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.35;
+    padding-right: 8px;
+  }
+
+  .tcard-icon {
+    font-size: 18px;
+    color: var(--hint);
+    flex-shrink: 0;
+  }
+
+  .tcard-blurb {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* DETAIL PANEL */
+  .detail-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem 2rem;
+    animation: fadeUp .25s ease;
+  }
+
+  .detail-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .detail-what {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+    max-width: 640px;
+  }
+
+  .section-label {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--hint);
+    margin-bottom: 12px;
+  }
+
+  .steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  .steps li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .snum {
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 11px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .why-box {
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--border-md);
+    border-radius: 0;
+  }
+
+  .why-label {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--hint);
+    margin-bottom: 6px;
+  }
+
+  .why-text {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    color: var(--hint);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    header { padding: 1.5rem 1rem 1rem; }
+    main { padding: 1.5rem 1rem 3rem; }
+    .detail-panel { padding: 1.25rem 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="site-eyebrow">A practical reference</div>
+  <h1 class="site-title">Communication Improvement Guide</h1>
+  <p class="site-desc">Seven skill areas. Actionable techniques. Step-by-step practice for each.</p>
+</header>
+
+<nav class="areas-wrap" id="areas-nav" aria-label="Skill areas"></nav>
+
+<main>
+  <div id="area-header" class="area-header"></div>
+  <div id="tech-grid" class="tech-grid"></div>
+  <div id="detail-panel"></div>
+</main>
+
+<footer>Communication Improvement Guide &nbsp;·&nbsp; Select any area and technique above to begin</footer>
+
+<script>
+const AREAS = [
+  {
+    id:"clarity", label:"Expressing with clarity", dot:"#7F77DD",
+    desc:"Clarity is the ability to take a complex thought and express it simply, without losing its meaning. Most unclear communication comes from not knowing what you actually want to say — not from vocabulary gaps.",
+    tags:[{t:"Clear thinking",bg:"#EEEDFE",c:"#3C3489"},{t:"Plain language",bg:"#EEEDFE",c:"#3C3489"},{t:"Precision",bg:"#EEEDFE",c:"#3C3489"}],
+    techniques:[
+      {name:"The one-sentence rule",icon:"✦",blurb:"Force every idea into a single sentence before expanding.",what:"Before explaining anything, first compress it to one sentence. This exposes fuzzy thinking immediately — if you can't summarise it, you don't understand it well enough to explain it.",steps:["Pick a topic you want to explain (a plan, a feeling, an argument).","Write it in exactly one sentence. No 'and's connecting two ideas.","Now expand that sentence into 3–5 sentences.","Read back: does every sentence serve the core one? Cut those that don't."],why:"Clarity starts in your thinking, not your vocabulary. The one-sentence rule forces clarity before you open your mouth."},
+      {name:"Pyramid principle",icon:"△",blurb:"Lead with the conclusion, then support it.",what:"Start with the most important point first. Follow with the reasons. Then the supporting details. This is how journalists write — and it's how effective speakers talk.",steps:["Identify the single most important thing you want to say.","State it first, upfront — before any context or background.","Then give 2–3 reasons or examples that prove it.","Avoid building up to a conclusion; state it, then build down."],why:"Listeners can't hold context in their head while waiting for the point. Give them the destination first, then the map."},
+      {name:"Plain language swap",icon:"⇄",blurb:"Replace jargon and filler words with simpler ones.",what:"Every field, habit, and group develops jargon that feels natural but blocks understanding. Plain language isn't 'dumbing down' — it's respecting your listener's attention.",steps:["Record a 2-minute explanation of something you know well.","Transcribe it (or listen carefully). Highlight every word that could be simpler.","Re-record, replacing jargon and abstractions with everyday words.","Read the two versions aloud and compare how they land."],why:"The clearest communicators use the simplest words. Complexity is not a sign of intelligence — clarity is."},
+      {name:"The 'so what?' test",icon:"?",blurb:"Ask 'so what?' after every statement you make.",what:"After you say something, ask yourself: 'so what does that mean for the listener?' This surfaces the relevance, which is often the part people leave unsaid.",steps:["Take any statement you'd normally make ('the project was delayed').","Ask 'so what?' aloud ('...so we need to adjust the launch timeline').","Ask 'so what?' again ('...so we need to tell the client this week').","Keep going until you hit the actual point your listener needs to act on."],why:"Most unclear communication is clear facts with missing implications. The 'so what?' closes that gap."},
+    ]
+  },
+  {
+    id:"fluency", label:"Fluency & flow", dot:"#1D9E75",
+    desc:"Fluency is not speaking fast — it's speaking without unnatural stops. It's built through repetition, not memorisation. The more you produce language in real time, the more it flows.",
+    tags:[{t:"Smooth delivery",bg:"#E1F5EE",c:"#085041"},{t:"Reduced fillers",bg:"#E1F5EE",c:"#085041"},{t:"Natural rhythm",bg:"#E1F5EE",c:"#085041"}],
+    techniques:[
+      {name:"Daily 2-minute monologue",icon:"◉",blurb:"Speak on any topic uninterrupted for 2 minutes daily.",what:"Fluency is a physical skill, like running. You must do it daily to build the neural pathways that make speaking feel effortless. The topic doesn't matter — the practice does.",steps:["Set a 2-minute timer each morning.","Pick a random topic (an object in the room, yesterday's events, an opinion).","Speak until the timer ends. No stopping, no editing.","If you freeze, fill with 'and what I mean by that is...' and keep going."],why:"Your brain learns to keep language flowing under pressure by experiencing that pressure daily in a low-stakes setting."},
+      {name:"Filler word audit",icon:"⊘",blurb:"Identify and replace your personal filler words.",what:"Filler words (um, uh, like, you know, basically) are placeholders your brain uses while retrieving the next word. They're habits you can replace.",steps:["Record any 3-minute spoken passage this week.","Listen and count: which fillers appear most? How many times?","Pick your top 2 fillers and commit to replacing them with a pause.","Re-record the same passage 7 days later and compare counts."],why:"Silence is never as long as it feels to you. A 1-second pause sounds thoughtful — filler words sound unpolished."},
+      {name:"Shadowing for rhythm",icon:"⟳",blurb:"Mirror a fluent speaker's pace and rhythm while speaking along.",what:"Shadowing trains your mouth and brain to produce English at native rhythm. You're not copying accent — you're absorbing the pattern of stresses, pauses, and linking sounds.",steps:["Choose a podcast or YouTube speaker with clear, natural speech.","Listen to 30 seconds. Don't speak yet — just absorb the rhythm.","Replay and speak along simultaneously, matching stress and pace.","Do this for 10 minutes daily for 2 weeks. Notice the rhythm start to stick."],why:"Fluency problems are often rhythm problems. Shadowing rewires your sense of how sentences move."},
+      {name:"Improv response drill",icon:"⚡",blurb:"Respond to random prompts instantly without planning.",what:"In real conversation, you don't get preparation time. Improv drills train your brain to produce language on demand, reducing the gap between thought and speech.",steps:["Ask a friend or AI to give you a topic cold — no warning.","Start speaking within 3 seconds. Don't plan.","Speak for 60 seconds minimum.","Reflect: where did you freeze? What helped you recover?"],why:"Most hesitation comes from the mental habit of wanting to 'get it right'. Improv drills break that habit by making imperfection the rule, not the exception."},
+    ]
+  },
+  {
+    id:"vocabulary", label:"Vocabulary", dot:"#BA7517",
+    desc:"Vocabulary is not about knowing rare words — it's about having precise words available in the moment. The goal is an active vocabulary: words you can use, not just recognise.",
+    tags:[{t:"Word precision",bg:"#FAEEDA",c:"#633806"},{t:"Active recall",bg:"#FAEEDA",c:"#633806"},{t:"Natural usage",bg:"#FAEEDA",c:"#633806"}],
+    techniques:[
+      {name:"Word-in-context collection",icon:"📋",blurb:"Learn words from real sentences, not from dictionaries.",what:"A dictionary definition tells you what a word means. A real sentence shows you how and when to use it. Context is the difference between passive and active vocabulary.",steps:["While reading or listening, collect 3–5 words that feel useful but unfamiliar.","For each, note the exact sentence you found it in.","Find 2 more example sentences online for each.","Write your own sentence using the word in a different context."],why:"Words learned in context stay. Words learned from definition lists fade. The brain retains meaning attached to situation."},
+      {name:"Active use challenge",icon:"◎",blurb:"Use 3 new words in real conversation or writing daily.",what:"Passive vocabulary (words you recognise) is 5–10x larger than active vocabulary (words you use). The bridge between them is deliberate use under real conditions.",steps:["Each morning, pick 3 words from your collection this week.","Set a goal: use each in a real sentence before day ends — in speech or writing.","At night, check: did you use them? In what context?","Words you've actively used 7 times move to permanent active vocabulary."],why:"There is no shortcut. A word becomes yours the moment you produce it spontaneously in a real setting."},
+      {name:"Synonym precision practice",icon:"⇆",blurb:"Learn when to use each synonym — not just what they mean.",what:"Most advanced vocabulary gaps are about knowing when 'sad' becomes 'melancholy' and when it stays 'sad'. Precision comes from understanding shade, not just meaning.",steps:["Pick an overused word you rely on (good, bad, interesting, happy).","List 5 synonyms. For each, write: what makes this different from the others?","Use 2 of them in conversation today, deliberately.","Build a personal 'upgrade list' — your go-to swaps for common words."],why:"A wide vocabulary helps. A precise vocabulary impresses. Precision comes from understanding nuance between similar words."},
+      {name:"Read widely & deliberately",icon:"○",blurb:"Expose yourself to vocabulary across different domains and styles.",what:"Your vocabulary reflects what you read. Reading only one genre caps your word range. Deliberate cross-genre reading expands it.",steps:["Each week, read one piece outside your usual type (an essay, a speech, a literary article).","Collect 5 unfamiliar words from it.","Notice the register: formal, conversational, technical? When would you use this?","Over a month, you'll accumulate 20 domain-diverse words."],why:"Vocabulary breadth comes from range of exposure. The more varied your reading, the more varied your speaking."},
+    ]
+  },
+  {
+    id:"confidence", label:"Speaking confidence", dot:"#D85A30",
+    desc:"Communication confidence is not a personality trait — it's a practised state. Fear of speaking comes from the gap between the standard you hold yourself to and your current ability. Close the gap through exposure.",
+    tags:[{t:"Reduce anxiety",bg:"#FAECE7",c:"#712B13"},{t:"Presence",bg:"#FAECE7",c:"#712B13"},{t:"Authority",bg:"#FAECE7",c:"#712B13"}],
+    techniques:[
+      {name:"Fear ladder (exposure)",icon:"↑",blurb:"Build a 5-level ladder from easiest to hardest speaking situation.",what:"Avoidance keeps fear alive. Systematic exposure — starting from the manageable — is the only evidence-based method for reducing speaking anxiety long term.",steps:["Write 5 speaking situations from least scary to most (e.g. 1 = record yourself, 5 = speak at an event).","Do Level 1 this week. Every day.","Move to Level 2 once Level 1 feels neutral — not comfortable, neutral.","Never skip a level. The ladder works by gradual acclimation."],why:"Fear is a prediction ('something bad will happen'). Exposure repeatedly disproves that prediction until the brain stops making it."},
+      {name:"Record & review",icon:"⏺",blurb:"Record yourself speaking and watch it back systematically.",what:"Most self-perception in speech is inaccurate — we sound worse to ourselves than to others. Recording confronts this distortion with reality, which recalibrates your self-image over time.",steps:["Record a 60-second video introduction today.","Watch it once fully without stopping (uncomfortable — do it anyway).","Note one genuine strength and one specific thing to improve.","Re-record the same 60 seconds every week for 4 weeks."],why:"You cannot correct what you cannot observe. Recording is the only way to see yourself as others see you."},
+      {name:"Power posture & breath",icon:"◈",blurb:"Use posture and breathing to shift your physiological state before speaking.",what:"Anxiety is partly physical — shallow breathing, hunched posture, and tension activate the stress response. Reversing the physical inputs changes the mental output.",steps:["2 minutes before speaking: stand upright, feet shoulder-width apart.","Take 5 slow breaths: inhale 4 counts, hold 2, exhale 6.","Drop your shoulders, unclench your jaw, soften your hands.","Walk in (or begin) from this calm physical state — not from a rushed one."],why:"Your posture sends signals to your brain, not just to others. Upright posture literally reduces cortisol and increases confidence signals."},
+      {name:"Reframe the fear",icon:"↺",blurb:"Change the internal story you tell about speaking situations.",what:"Most speaking fear is maintained by internal narration: 'I'll mess up', 'they'll judge me'. These stories are not facts — they're predictions. Reframing replaces them with accurate ones.",steps:["Write your top 3 fear statements about speaking.","For each, ask: 'What's the realistic version of this?'","Write a replacement: not a positive affirmation, but an accurate one ('I might stumble once, and that's fine').","Read your replacements before any high-stakes conversation or talk."],why:"Fear is maintained by a story. Change the story and the fear changes with it."},
+    ]
+  },
+  {
+    id:"structure", label:"Structuring thoughts", dot:"#378ADD",
+    desc:"Clear speaking is organised thinking made audible. The difference between someone who 'can't find the words' and someone who speaks effortlessly is almost always in how they structure thought before speaking.",
+    tags:[{t:"Logical flow",bg:"#E6F1FB",c:"#0C447C"},{t:"Frameworks",bg:"#E6F1FB",c:"#0C447C"},{t:"Organising ideas",bg:"#E6F1FB",c:"#0C447C"}],
+    techniques:[
+      {name:"Point → Reason → Example",icon:"▸",blurb:"A 3-part frame for any opinion, explanation, or argument.",what:"PRE is the simplest structure for organised speech. State your point. Give the reason behind it. Anchor it with an example. Use it in any conversation and your ideas instantly feel clearer.",steps:["Think of any opinion you hold or idea you want to share.","Start: 'My point is...' (one sentence only).","Add: 'The reason is...' (one sentence).","Close: 'For example...' (a concrete, specific example — not generic)."],why:"People forget arguments but they remember examples. The PRE frame uses all three layers of how humans process ideas: claim, logic, story."},
+      {name:"Story framework (SCI)",icon:"◇",blurb:"Structure any story: Situation → Complication → Insight.",what:"Every compelling story follows a problem arc. The SCI frame gives that arc a skeleton — so you never ramble when telling experiences, and your stories always land.",steps:["Think of an experience worth sharing (a challenge, a lesson, a moment).","Set the situation in 1–2 sentences (context, who, what).","Introduce the complication: what went wrong or became hard?","End with the insight: what changed, what you learned, or what it means."],why:"Stories without complications are boring. Complications without insight are frustrating. SCI gives every story meaning and momentum."},
+      {name:"PREP for questions",icon:"?",blurb:"Answer unexpected questions with Point → Reason → Example → Point.",what:"PREP is the classic framework for on-the-spot answers. It buys thinking time and produces organised answers even under pressure.",steps:["When asked a question, take one breath before answering.","Start with your point/position first — even tentatively.","Give the reason behind it.","Support with a specific example.","Return to your point as a closing line — it leaves a strong impression."],why:"The repeated point (open and close) creates a sense of conviction and completeness that listeners find credible."},
+      {name:"Mind-dump then organise",icon:"◌",blurb:"Before speaking on a complex topic, dump all thoughts first, then sort.",what:"When you try to organise and produce ideas at the same time, you do both badly. Separating the 'what do I think?' from 'how do I say it?' removes mental overload.",steps:["Before an important talk or meeting, take 3 minutes privately.","Write everything you want to say — no order, no editing.","Circle the 3 most important points.","Arrange them in order: most important first, details last."],why:"The brain is bad at thinking and performing simultaneously. Separating the two turns a jumbled mess into a clear sequence."},
+    ]
+  },
+  {
+    id:"conversation", label:"Conversation skills", dot:"#D4537E",
+    desc:"Conversation is the most-used communication skill and the least formally practised. The best conversationalists are not charming or witty — they are genuinely interested, and they know how to show it.",
+    tags:[{t:"Active listening",bg:"#FBEAF0",c:"#72243E"},{t:"Rapport",bg:"#FBEAF0",c:"#72243E"},{t:"Real-world use",bg:"#FBEAF0",c:"#72243E"}],
+    techniques:[
+      {name:"The 70/30 listening rule",icon:"◑",blurb:"Aim to listen 70% of the time and speak 30%.",what:"Most people listen to respond. Real conversationalists listen to understand. The 70/30 rule forces you to slow down, ask more, and make the other person feel genuinely heard.",steps:["In your next conversation, consciously resist the urge to speak the moment someone finishes.","Count to 2 silently before responding — you'll hear more, and they'll feel heard.","Ask one follow-up question before sharing your own view.","At the end, reflect: did you feel the urge to talk more? That's the gap to close."],why:"People remember conversations where they felt understood. Being a good listener makes you memorable without saying anything remarkable."},
+      {name:"Follow-up question habit",icon:"↗",blurb:"Ask one genuine follow-up to every statement someone makes.",what:"Follow-up questions are the engine of deep conversation. They signal interest, pull out nuance, and create the feeling that you're actually engaged — not just waiting for your turn.",steps:["In every conversation today, after someone shares something, ask: 'What made you decide that?', 'How did that feel?', or 'What happened next?'","Don't fake interest — listen for the part that genuinely surprises or interests you, then ask about that.","One good follow-up beats five polite responses."],why:"Questions are the most underused tool in conversation. One genuine question says 'I was listening and I want to know more' — that is rare and powerful."},
+      {name:"Conversation anchors",icon:"⚓",blurb:"Use callbacks to earlier points to create connection.",what:"Anchors are references back to something said earlier in a conversation — 'you mentioned earlier that...' They signal you were listening, create continuity, and deepen rapport naturally.",steps:["While listening, mentally note 1–2 interesting details the other person mentions.","Later in the conversation, loop back: 'Earlier you mentioned X — what made you think of that?'","This creates the feeling of a real exchange, not parallel monologues."],why:"Most people never revisit what was said earlier. When you do, it signals full attention — which is the rarest form of respect."},
+      {name:"Small talk as practice",icon:"☕",blurb:"Use daily low-stakes interactions to build conversational habits.",what:"Small talk is not shallow — it's the warm-up for all deeper communication. The patterns you build in casual conversation carry into every professional and personal setting.",steps:["Identify 2–3 daily settings where brief conversation is possible (a shop, a lift, a colleague in the corridor).","Prepare 2 openers for each setting. Practice them until they feel natural.","Extend each conversation by one exchange further than you normally would.","Reflect: what worked? What felt awkward? Adjust next time."],why:"Fluency in small talk builds the social confidence that transfers to bigger, higher-stakes communication."},
+    ]
+  },
+  {
+    id:"nonverbal", label:"Non-verbal & delivery", dot:"#639922",
+    desc:"Research consistently shows that tone, pace, eye contact, and body language carry as much meaning as your words — often more. Delivery is not decoration; it is part of the message.",
+    tags:[{t:"Tone",bg:"#EAF3DE",c:"#27500A"},{t:"Pace",bg:"#EAF3DE",c:"#27500A"},{t:"Presence",bg:"#EAF3DE",c:"#27500A"}],
+    techniques:[
+      {name:"Pace & pause mastery",icon:"⏸",blurb:"Slow down your speaking pace by 20% and use silence deliberately.",what:"Most people speak faster when nervous and faster when excited — exactly when they should slow down. Pace control is a learnable skill, not a personality trait.",steps:["Record a 2-minute talk at your natural pace.","Listen back and mark every place you rushed through an important idea.","Re-record the same passage, pausing for 1 full second after every key point.","Compare: the paused version will feel slower to you and clearer to listeners."],why:"Pauses give listeners time to absorb. They also signal confidence — nervous speakers rush; assured ones pause."},
+      {name:"Eye contact framework",icon:"◉",blurb:"Learn where to look and for how long to project engagement.",what:"Eye contact is not about staring — it's about connection. Hold eye contact for one complete thought, then move to another person or gently away before returning.",steps:["In a one-on-one: hold eye contact for 3–5 seconds at a time — not continuously, not darting.","In a group: complete one full sentence while looking at one person, then shift.","Practice by talking to yourself in a mirror — notice where your gaze goes.","When you feel yourself looking away to think, look down, not sideways — down reads as thoughtful."],why:"Eye contact is the fastest way to signal confidence and conviction. People believe what you say more when you look at them while saying it."},
+      {name:"Voice modulation",icon:"∿",blurb:"Use pitch, tone, and volume variation to keep listeners engaged.",what:"A monotone voice loses listeners within 60 seconds. Modulation — varying pitch and pace — holds attention, emphasises key ideas, and prevents the droning effect that kills presentations.",steps:["Pick one paragraph of text to read aloud.","Read it completely flat first — to hear what you want to avoid.","Re-read it, deciding which 3 words most deserve emphasis.","Slow down those 3 words slightly, drop your pitch slightly — that's modulation."],why:"Modulation is not performance — it's signalling. It tells the listener: 'this part matters.' Without it, everything sounds equally unimportant."},
+      {name:"Open body language habit",icon:"⊕",blurb:"Practise physical openness: uncrossed, upright, and still.",what:"Closed posture (crossed arms, hunched shoulders) sends signals of discomfort before you've spoken a word. Open posture sends confidence — and it also creates it.",steps:["Before any speaking situation, check: feet flat, shoulders back and down, hands visible (not in pockets).","During conversation, resist the urge to fold your arms or shrink — it reads as defensive.","Stay still. Excessive movement (fidgeting, pacing) leaks nervous energy.","Practice at a desk: sit upright, both feet on floor, hands on table — and notice how your voice changes."],why:"Your body language affects how others hear you. It also affects how you feel. Open posture is a feedback loop — do it and confidence follows."},
+    ]
+  }
+];
+
+let activeId = AREAS[0].id;
+let activeTechIdx = null;
+
+const areasNav = document.getElementById('areas-nav');
+const areaHeader = document.getElementById('area-header');
+const techGrid = document.getElementById('tech-grid');
+const detailPanel = document.getElementById('detail-panel');
+
+function renderNav() {
+  areasNav.innerHTML = AREAS.map(a => `
+    <button class="area-btn${a.id === activeId ? ' active' : ''}" onclick="selectArea('${a.id}')">
+      <span class="dot" style="background:${a.dot}"></span>${a.label}
+    </button>
+  `).join('');
+}
+
+function renderArea() {
+  activeTechIdx = null;
+  detailPanel.innerHTML = '';
+  const a = AREAS.find(x => x.id === activeId);
+
+  areaHeader.innerHTML = `
+    <h2 class="area-title">${a.label}</h2>
+    <p class="area-desc">${a.desc}</p>
+    <div class="area-tags">${a.tags.map(t => `<span class="tag" style="background:${t.bg};color:${t.c}">${t.t}</span>`).join('')}</div>
+  `;
+
+  techGrid.innerHTML = a.techniques.map((t, i) => `
+    <button class="tcard" id="tc${i}" onclick="selectTech(${i})">
+      <div class="tcard-row">
+        <div class="tcard-name">${t.name}</div>
+        <span class="tcard-icon" aria-hidden="true">${t.icon}</span>
+      </div>
+      <div class="tcard-blurb">${t.blurb}</div>
+    </button>
+  `).join('');
+}
+
+function renderDetail(idx) {
+  const a = AREAS.find(x => x.id === activeId);
+  const t = a.techniques[idx];
+  detailPanel.innerHTML = `
+    <div class="detail-panel">
+      <div class="detail-name">${t.name}</div>
+      <div class="detail-what">${t.what}</div>
+      <div class="section-label">How to practise</div>
+      <ol class="steps">
+        ${t.steps.map((s, i) => `<li><div class="snum">${i+1}</div><span>${s}</span></li>`).join('')}
+      </ol>
+      <div class="why-box">
+        <div class="why-label">Why this works</div>
+        <div class="why-text">${t.why}</div>
+      </div>
+    </div>
+  `;
+  detailPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function selectArea(id) {
+  activeId = id;
+  renderNav();
+  renderArea();
+}
+
+function selectTech(idx) {
+  document.querySelectorAll('.tcard').forEach(c => c.classList.remove('sel'));
+  const card = document.getElementById('tc' + idx);
+  if (card) card.classList.add('sel');
+  activeTechIdx = idx;
+  renderDetail(idx);
+}
+
+renderNav();
+renderArea();
+</script>
+</body>
+</html>
